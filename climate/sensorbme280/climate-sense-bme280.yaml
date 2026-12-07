@@ -28,11 +28,17 @@ logger:
 
 api:
   reboot_timeout: 0s
+  encryption:
+    key: !secret api_encryption_key
 
 safe_mode:
 
 ota:
   platform: esphome
+  # One-time migration: once every device has been flashed, remove
+  # allow_plaintext_upload and password.
+  encryption:
+    allow_plaintext_upload: true
   password: !secret ota_password
   on_begin:
     then:
